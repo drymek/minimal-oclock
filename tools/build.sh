@@ -12,10 +12,18 @@ fi
 
 cd "$project_dir"
 mkdir -p bin
+
+if [[ "${1:-}" == "--package" ]]; then
+    # Connect IQ Store package for every product in manifest.xml.
+    target=(-e -r -o bin/MinimalOClock.iq)
+else
+    # Sideloadable fēnix 7 build.
+    target=(-d fenix7 -o bin/MinimalOClock.prg)
+fi
+
 "$CIQ_SDK/bin/monkeyc" \
     -f monkey.jungle \
-    -d fenix7 \
     -y "$CIQ_KEY" \
-    -o bin/MinimalOClock.prg \
+    "${target[@]}" \
     -l 3 \
     -w

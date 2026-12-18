@@ -4,7 +4,7 @@ A white, minimal Garmin watch face. Big time, a little blue, and the numbers you
 
 Built in Monkey C for the **Garmin fēnix 7 / quatix 7**, with a round **260 × 260 MIP** display. This is a working development preview. It has been compiled for `fenix7` and exercised in Garmin’s simulator. Physical-device testing is still needed.
 
-[Project page](https://drymek.github.io/minimal-oclock/) · [Build and test](#build-and-run) · [Data sources](#data-and-fallbacks)
+[Project page](https://minimal-oclock.dryka.pl/) · [Install](#install) · [Build and test](#build-and-run) · [Data sources](#data-and-fallbacks)
 
 <img src="site/assets/watchface.png" width="260" height="260" alt="Minimal O’Clock design preview with a large 24-hour clock, a blue battery bar, weather and health metrics on a white face">
 
@@ -20,6 +20,18 @@ Built in Monkey C for the **Garmin fēnix 7 / quatix 7**, with a round **260 × 
 - A temporary seconds view with 60 perimeter ticks and a blue progress arc. The clock and battery bar keep their positions.
 
 The date currently uses Polish names. Temperature follows the watch’s °C/°F setting. The layout targets `fenix7` specifically.
+
+## Install
+
+The face is not in the Connect IQ Store yet. Install it by sideloading the release build over USB.
+
+1. Download `MinimalOClock.prg` from the [latest release](https://github.com/drymek/minimal-oclock/releases/latest).
+2. Connect the fēnix 7 to a computer with a USB cable. The watch uses MTP. On macOS, open its storage with [OpenMTP](https://openmtp.ganeshrvel.com/).
+3. Copy `MinimalOClock.prg` to the `GARMIN/APPS` folder on the watch.
+4. Eject and disconnect the watch.
+5. Hold **UP** (or touch and hold the face), select **Watch Face**, and choose **Minimal O’Clock**.
+
+To update, replace the file in `GARMIN/APPS` with the newer release. To remove the face, delete the file or remove it from the watch-face list.
 
 ## Seconds view
 
@@ -104,11 +116,31 @@ python3 -m venv .venv
 
 ## GitHub Pages and distribution
 
-The Pages workflow publishes `site/` when that directory or the workflow changes on `main`. Enable **Settings → Pages → Source → GitHub Actions**. The project page uses relative asset paths and works at `https://drymek.github.io/minimal-oclock/`.
+The Pages workflow publishes `site/` when that directory or the workflow changes on `main`. Enable **Settings → Pages → Source → GitHub Actions**. The project page uses relative asset paths and works at `https://minimal-oclock.dryka.pl/`.
 
 To preview it locally, run `python3 -m http.server 8000 --directory site` and open `http://localhost:8000`.
 
-For a GitHub release, build the PRG with your private key, complete the device checks, and attach `bin/MinimalOClock.prg` to the release. GitHub provides source archives automatically. For a Connect IQ Store submission, export a separate `.iq` package with Garmin’s **Export Project** command and follow Garmin’s submission process. A `.prg` is the device/simulator build.
+The site is served at the custom domain `minimal-oclock.dryka.pl`. Its DNS is a Cloudflare `CNAME` record pointing to `drymek.github.io`. Keep the record **DNS only** so that GitHub can issue the HTTPS certificate.
+
+### Releases
+
+The Release workflow builds and publishes a GitHub release when you push a tag that starts with `v`. It attaches the sideloadable `MinimalOClock.prg` and the Connect IQ Store package `MinimalOClock.iq`. `./tools/build.sh --package` builds the same `.iq` locally.
+
+```sh
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The workflow downloads the SDK and device profile with [connect-iq-sdk-manager-cli](https://github.com/lindell/connect-iq-sdk-manager-cli). Configure these in **Settings → Secrets and variables → Actions** before the first release.
+
+| Name | Kind | Value |
+| --- | --- | --- |
+| `GARMIN_USERNAME` | Secret | Garmin account e-mail used for the SDK download. |
+| `GARMIN_PASSWORD` | Secret | Garmin account password. The account must not require two-step verification. |
+| `CIQ_DEVELOPER_KEY_BASE64` | Secret | Output of `base64 -i developer_key.der`. Use the same key for every release. |
+| `CIQ_AGREEMENT_HASH` | Variable | Hash printed by `connect-iq-sdk-manager agreement view` after you read the Garmin SDK agreement. Download the tool from its [releases](https://github.com/lindell/connect-iq-sdk-manager-cli/releases). |
+
+Run the device checks from [Verification](#verification) before you tag a release. For a Connect IQ Store submission, upload the `.iq` file and follow Garmin’s submission process.
 
 ## License
 
