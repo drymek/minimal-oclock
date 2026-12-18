@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<drawables>
+    <bitmap id="Heart" filename="Heart.png" dithering="none"/>
+    <bitmap id="Body" filename="Body.png" dithering="none"/>
+    <bitmap id="Recovery" filename="Recovery.png" dithering="none"/>
+    <bitmap id="Rise" filename="Rise.png" dithering="none"/>
+    <bitmap id="Set" filename="Set.png" dithering="none"/>
+    <bitmap id="WeatherUnknown" filename="WeatherUnknown.png" dithering="none"/>
+    <bitmap id="WeatherSun" filename="WeatherSun.png" dithering="none"/>
+    <bitmap id="WeatherPartly" filename="WeatherPartly.png" dithering="none"/>
+    <bitmap id="WeatherCloud" filename="WeatherCloud.png" dithering="none"/>
+    <bitmap id="WeatherRain" filename="WeatherRain.png" dithering="none"/>
+    <bitmap id="WeatherSnow" filename="WeatherSnow.png" dithering="none"/>
+    <bitmap id="WeatherStorm" filename="WeatherStorm.png" dithering="none"/>
+    <bitmap id="WeatherFog" filename="WeatherFog.png" dithering="none"/>
+    <bitmap id="WeatherWind" filename="WeatherWind.png" dithering="none"/>
+    <bitmap id="LauncherIcon" filename="LauncherIcon.png" dithering="none"/>
+</drawables>

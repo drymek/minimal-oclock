@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ef">
+  <title>Minimal O’Clock — Less fuss. More time.</title>
+  <meta name="description" content="A white, minimal watch face for Garmin fēnix 7. Big 24-hour time, a blue battery bar, health metrics, and a little breathing room.">
+  <link rel="canonical" href="https://drymek.github.io/minimal-oclock/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Minimal O’Clock">
+  <meta property="og:description" content="Less fuss. More time. A minimal, open-source watch face for Garmin fēnix 7.">
+  <meta property="og:url" content="https://drymek.github.io/minimal-oclock/">
+  <meta property="og:image" content="https://drymek.github.io/minimal-oclock/assets/watchface.png">
+  <meta property="og:image:alt" content="Minimal O’Clock watch face with sample health and weather data">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar wrap">
+    <a class="brand" href="./" aria-label="Minimal O’Clock home"><span class="brand-mark" aria-hidden="true"></span>Minimal O’Clock<span class="brand-dot">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#details">The details</a>
+      <a href="https://github.com/drymek/minimal-oclock">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>A small project for your wrist</p>
+        <h1 id="hero-title">Less fuss.<br>More <span>time.</span></h1>
+        <p class="intro">A clean, white face for your Garmin. The time gets the spotlight. A few useful numbers take the supporting roles.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/drymek/minimal-oclock#build-and-run">Build your own <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/drymek/minimal-oclock">Explore the source <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="compatibility">Made for Garmin fēnix 7 / quatix 7<br><span>260 × 260 MIP · Monkey C · Open source</span></p>
+      </div>
+
+      <figure class="hero-art">
+        <div class="art-label"><span>01 / THE EVERYDAY VIEW</span><span aria-hidden="true">↙</span></div>
+        <div class="watch-stage">
+          <div class="watch">
+            <img src="assets/watchface.png" width="260" height="260" alt="White watch face showing 10:28, a Polish date, 8°C weather, a blue battery bar, sunrise, sunset, Body Battery, recovery time and 72 bpm">
+          </div>
+        </div>
+        <figcaption>Design preview · Sample data</figcaption>
+      </figure>
+    </section>
+
+    <section id="details" class="details" aria-labelledby="details-title">
+      <div class="section-heading"><p class="eyebrow">A LITTLE LESS, BY DESIGN</p><h2 id="details-title">Room for what matters.</h2></div>
+      <div class="features">
+        <article>
+          <span class="feature-number" aria-hidden="true">01</span>
+          <h3>Time, front and center.</h3>
+          <p>Large Manrope digits, a 24-hour clock, and fixed positions. A blue line below shows how much watch battery is left.</p>
+        </article>
+        <article>
+          <span class="feature-number" aria-hidden="true">02</span>
+          <h3>A quick check-in.</h3>
+          <p>Weather, sunrise, sunset, Body Battery, and recovery time. Your pulse gets a red arc along the bottom edge.</p>
+        </article>
+        <article>
+          <span class="feature-number" aria-hidden="true">03</span>
+          <h3>Just a few seconds.</h3>
+          <p>Press and hold for a seconds view with 60 perimeter ticks. It returns to the everyday face after up to 15 seconds.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="build-note" aria-labelledby="build-title">
+      <div><p class="eyebrow">FROM THE WORKBENCH</p><h2 id="build-title">Make yourself some time.</h2><p>The source, font assets, and build instructions are on GitHub. Date labels are currently in Polish. This is a development preview tested in Garmin’s simulator. Touch gestures and live metrics still need a real-watch check.</p></div>
+      <a class="button secondary" href="https://github.com/drymek/minimal-oclock#build-and-run">Get started <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Minimal O’Clock <span aria-hidden="true">/</span> Made by <a href="https://marcin.dryka.pl/">Marcin Dryka</a></p>
+    <div><a href="https://github.com/drymek/minimal-oclock/blob/main/LICENSE">MIT licensed</a><a href="https://github.com/drymek/minimal-oclock">GitHub <span aria-hidden="true">↗</span></a></div>
+    <small>An independent project. Garmin and fēnix are trademarks of Garmin.</small>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Local builds and Garmin-generated files
+/bin/
+/gen/
+/mir/
+/internal-mir/
+*.prg
+*.prg.debug.xml
+*.iq
+*.iq.debug.xml
+*.debug.xml
+
+# Private signing keys, credentials, and local paths
+*.der
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+.ciq/
+.vscode/
+
+# Python and editor caches
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.swp
+*~

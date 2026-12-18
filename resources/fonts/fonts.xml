@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <bitmap id="ManropeClock" filename="clock.png" dithering="none"/>
+    <bitmap id="ManropeSeconds" filename="seconds.png" dithering="none"/>
+    <bitmap id="ManropeDate" filename="date.png" dithering="none"/>
+    <bitmap id="ManropeMedium" filename="medium.png" dithering="none"/>
+    <bitmap id="ManropeValue" filename="value.png" dithering="none"/>
+</resources>
